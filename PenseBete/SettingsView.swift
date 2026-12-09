@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var updates = UpdateService.shared
     @State private var confirmDone = false
     @State private var confirmAll = false
 
@@ -16,6 +17,25 @@ struct SettingsView: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                }
+
+                Section {
+                    LabeledContent("Version installée", value: UpdateService.installedVersion)
+                    if updates.updateAvailable, let latest = updates.latest {
+                        LabeledContent("Version disponible", value: latest.version)
+                        Button("Installer la mise à jour") {
+                            updates.install(latest)
+                        }
+                    }
+                    if let error = updates.installError {
+                        Text(error)
+                            .font(.footnote)
+                            .foregroundColor(.orange)
+                    }
+                } header: {
+                    Text("Mise à jour")
+                } footer: {
+                    Text("L’installation passe par AltStore.")
                 }
 
                 Section {

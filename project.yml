@@ -13,11 +13,18 @@ targets:
     type: application
     platform: iOS
     sources:
-      - PenseBete
+      - path: PenseBete
+        excludes:
+          - Info.plist
     info:
       path: PenseBete/Info.plist
       properties:
         CFBundleDisplayName: Pense-bête
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationQueriesSchemes:
+          - altstore
+          - sidestore
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
